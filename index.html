@@ -1,1 +1,376 @@
-Notin here yet...
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenHub</title>
+<style>
+:root{--bg:#fff;--bg2:#f6f8fa;--bg3:#eaeef2;--bd:#d0d7de;--fg:#1f2328;--mut:#656d76;--link:#0969da;--grn:#1a7f37;--grnbtn:#1f883d;--hdr:#24292f;--hfg:#fff;--code:#818b981f;--warn:#9a6700;--shadow:0 1px 3px #1f23281a,0 8px 24px #959da533;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bd:#30363d;--fg:#e6edf3;--mut:#8d96a0;--link:#4493f8;--grn:#3fb950;--grnbtn:#238636;--hdr:#010409;--code:#6e768166;--warn:#d29922;--shadow:0 0 0 1px #30363d,0 8px 24px #010409b3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bd:#30363d;--fg:#e6edf3;--mut:#8d96a0;--link:#4493f8;--grn:#3fb950;--grnbtn:#238636;--hdr:#010409;--code:#6e768166;--warn:#d29922;--shadow:0 0 0 1px #30363d,0 8px 24px #010409b3;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:50}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+svg{fill:currentColor;vertical-align:text-bottom}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hdr);color:var(--hfg);display:flex;align-items:center;gap:16px;padding:12px 24px}
+header a{color:var(--hfg)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.logo i{width:32px;height:32px;border-radius:50%;background:conic-gradient(from 200deg,#8957e5,#1f6feb,#2ea043,#8957e5);display:grid;place-items:center;font-style:normal;font-size:16px}
+.search{flex:0 1 270px;display:flex;align-items:center;gap:8px;border:1px solid #6e7681;border-radius:6px;padding:5px 10px;color:#c9d1d9;font-size:14px;margin-left:8px}
+.search kbd{margin-left:auto;border:1px solid #6e7681;border-radius:4px;padding:0 5px;font-size:11px}
+nav.top{display:flex;gap:16px;font-weight:600;font-size:14px}
+.sp{flex:1}
+.iconbtn{border:1px solid #6e7681;background:none;color:var(--hfg);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f78166,#a371f7);border:2px solid #ffffff33}
+main{max-width:1280px;margin:0 auto;padding:24px}
+.hero{border:1px solid var(--bd);border-radius:16px;padding:48px 32px;text-align:center;background:radial-gradient(900px 300px at 15% -20%,#8957e540,transparent),radial-gradient(800px 300px at 90% 120%,#1f6feb40,transparent),var(--bg2);margin-bottom:24px}
+.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,#a371f7,#4493f8,#3fb950);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;margin:0 auto 24px;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg);border-radius:6px;padding:5px 14px;font:600 13px/20px inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--bg3);text-decoration:none}
+.btn.pri{background:var(--grnbtn);border-color:#ffffff1a;color:#fff}.btn.pri:hover{filter:brightness(1.1)}
+.btn .n{background:var(--bg3);border-radius:10px;padding:0 6px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--bd);border-radius:10px;padding:16px;background:var(--bg);transition:.15s;display:block;color:var(--fg)}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);text-decoration:none}
+.card h3{margin:0 0 6px;font-size:16px;display:flex;gap:8px;align-items:center}
+.card p{color:var(--mut);margin:0 0 14px;min-height:42px}
+.badge{border:1px solid var(--bd);border-radius:2em;padding:0 7px;font-size:12px;font-weight:500;color:var(--mut)}
+.meta{display:flex;gap:16px;color:var(--mut);font-size:12px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:-1px}
+h2.sec{font-size:20px;margin:32px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.contrib{border:1px solid var(--bd);border-radius:10px;padding:16px;overflow-x:auto;background:var(--bg)}
+.cg{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;min-width:max-content}
+.cg b{border-radius:2px;background:var(--bg3)}.cg .l1{background:#0e4429}.cg .l2{background:#006d32}.cg .l3{background:#26a641}.cg .l4{background:#39d353}
+.repohead{border-bottom:1px solid var(--bd);background:var(--bg2);margin:-24px -24px 24px;padding:16px 24px 0}
+.repohead .in{max-width:1232px;margin:0 auto}
+.title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:20px}
+.title strong a{font-weight:600}
+.title .sp{min-width:8px}
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+.tabs a{color:var(--fg);padding:8px 14px;border-bottom:2px solid transparent;display:flex;gap:8px;align-items:center;white-space:nowrap;border-radius:6px 6px 0 0}
+.tabs a:hover{background:var(--bg3);text-decoration:none}
+.tabs a.on{border-bottom-color:#f78166;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px}
+.box{border:1px solid var(--bd);border-radius:6px;overflow:hidden;background:var(--bg)}
+.bar{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:13px}
+.bar .mut,.mut{color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr 110px;gap:16px;padding:8px 16px;border-top:1px solid var(--bd);align-items:center}
+.row:first-of-type{border-top:0}
+.row:hover{background:var(--bg2)}
+.row a{color:var(--fg)}.row .msg,.row .msg a{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .when{color:var(--mut);text-align:right;font-size:12px}
+.row .nm{display:flex;gap:10px;align-items:center}
+.fold{color:#54aeff}.file{color:var(--mut)}
+.readme{margin-top:16px}
+.readme .bar{padding:0 8px 0 16px;height:44px}
+.seg{margin-left:auto;display:flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--fg);padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--link);color:#fff}
+.of{padding:32px 40px;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.of h1,.of h2{padding-bottom:.3em;border-bottom:1px solid var(--bd);margin:24px 0 16px;line-height:1.25}
+.of h1{font-size:2em;margin-top:0}.of h2{font-size:1.5em}.of h3{font-size:1.25em;margin:24px 0 16px}
+.of p,.of ul,.of ol,.of pre,.of blockquote{margin:0 0 16px}
+.of code{background:var(--code);padding:.2em .4em;border-radius:6px;font-size:85%}
+.of pre{background:var(--bg2);border:1px solid var(--bd);padding:16px;border-radius:6px;overflow:auto;font-size:85%;line-height:1.45}
+.of pre code{background:none;padding:0}
+.of blockquote{border-left:4px solid var(--bd);padding:0 1em;color:var(--mut)}
+.of hr{border:0;border-top:2px solid var(--bd);margin:24px 0}
+.of li{margin:4px 0}
+.callout{border-left:4px solid var(--link);background:var(--bg2);padding:10px 16px;border-radius:0 6px 6px 0;margin:0 0 16px}
+.callout.warn{border-color:var(--warn)}.callout.tip{border-color:var(--grn)}
+.callout b.k{display:block;text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--link)}
+.callout.warn b.k{color:var(--warn)}.callout.tip b.k{color:var(--grn)}
+.raw{margin:0;overflow:auto;font-size:13px;line-height:20px;padding:8px 0}
+.raw div{display:flex;white-space:pre}
+.raw i{flex:none;width:56px;text-align:right;padding-right:16px;color:var(--mut);font-style:normal;user-select:none}
+aside h4{margin:0 0 8px;font-size:16px}
+aside section{padding:16px 0;border-bottom:1px solid var(--bd)}
+aside section:first-child{padding-top:0}
+aside p{margin:0 0 12px}
+aside .li{display:flex;gap:8px;align-items:center;color:var(--mut);margin:6px 0}
+.lang{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics span{background:#388bfd26;color:var(--link);border-radius:2em;padding:0 10px;font-size:12px;font-weight:500;line-height:22px}
+footer{max-width:1280px;margin:40px auto 0;padding:24px;border-top:1px solid var(--bd);color:var(--mut);font-size:12px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav.top,.search{display:none}.of{padding:20px}.row{grid-template-columns:1fr 90px}.row .msg{display:none}main{padding:16px}.repohead{margin:-16px -16px 16px;padding:16px 16px 0}header{padding:12px 16px}}
+
+.of table{border-collapse:collapse;margin:0 0 16px;display:block;overflow-x:auto}.of th,.of td{border:1px solid var(--bd);padding:6px 13px}.of th{background:var(--bg2)}.of tr:nth-child(even) td{background:var(--bg2)}.of img{max-width:100%;border-radius:6px}
+.form{max-width:560px;margin:24px auto;border:1px solid var(--bd);border-radius:12px;padding:32px;background:var(--bg2);box-shadow:var(--shadow)}.form h1{margin:0 0 4px;font-size:26px}
+label{display:block;font-weight:600;margin:16px 0 6px}.chk{display:flex;gap:8px;align-items:center;font-weight:400}
+input[type=text],input:not([type]),textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:5px 12px;font:inherit;font-size:14px}
+input:focus,textarea:focus{outline:2px solid var(--link);outline-offset:-1px;border-color:transparent}
+.err{color:#f85149;min-height:20px;margin:12px 0 4px}.btn.dng{color:#f85149}.btn.dng:hover{background:#da3633;color:#fff}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.crumb a{font-weight:400}
+.ed{padding:8px 16px 16px}.ed textarea{min-height:320px;resize:vertical;line-height:1.5;tab-size:2}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.bar .btn{padding:3px 12px}
+
+:root{--tk-k:#cf222e;--tk-s:#0a3069;--tk-c:#6e7781;--tk-n:#0550ae;--tk-f:#8250df;--tk-t:#116329;--tk-a:#953800}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tk-k:#ff7b72;--tk-s:#a5d6ff;--tk-c:#8b949e;--tk-n:#79c0ff;--tk-f:#d2a8ff;--tk-t:#7ee787;--tk-a:#ffa657}}
+:root[data-theme="dark"]{--tk-k:#ff7b72;--tk-s:#a5d6ff;--tk-c:#8b949e;--tk-n:#79c0ff;--tk-f:#d2a8ff;--tk-t:#7ee787;--tk-a:#ffa657}
+.tk-k{color:var(--tk-k)}.tk-s{color:var(--tk-s)}.tk-c{color:var(--tk-c);font-style:italic}.tk-n{color:var(--tk-n)}.tk-f{color:var(--tk-f)}.tk-t{color:var(--tk-t)}.tk-a{color:var(--tk-a)}
+.bar{flex-wrap:wrap}
+.imgv{padding:24px;text-align:center;background:var(--bg2)}.imgv img{max-width:100%;max-height:640px;border-radius:6px;background:repeating-conic-gradient(#8881 0 25%,transparent 0 50%) 50%/16px 16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--hdr);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;box-shadow:var(--shadow)}#toast.on{opacity:1}
+#drop{position:fixed;inset:0;background:#0969da33;border:3px dashed var(--link);z-index:90;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:600;pointer-events:none;color:var(--fg)}body.dragging #drop{display:flex}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><i>◆</i>OpenHub</a>
+  <div class="search"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>Type / to search<kbd>/</kbd></div>
+  <nav class="top"><a href="#home">Repositories</a><a href="#new">New repository</a></nav>
+  <span class="sp"></span>
+  <a class="iconbtn" href="#new">+ New</a>
+  <button class="iconbtn" id="theme" aria-label="Toggle theme">◐</button>
+  <div class="avatar"></div>
+</header>
+<main id="app"></main>
+<input type="file" id="up" multiple hidden>
+<input type="file" id="upd" webkitdirectory multiple hidden>
+<div id="drop">Drop files or folders to upload</div>
+<div id="toast" role="status"></div>
+<footer><span>© 2026 OpenHub</span><a href="#home">Terms</a><a href="#home">Privacy</a><a href="#home">Docs</a><span>Powered by the OpenFormat README.of</span></footer>
+
+<script>
+var KEY="openhub:v2",S={repos:[]},V={};
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+/* ---- OpenFormat transpiler (README.of), written from the published spec ---- */
+var U="(https?:\\/\\/[^\\s)]*[^\\s.,!?;:)])";
+function tx(s){return s.replace(/<[^>]*>/g,"")}
+function inl(s){s=esc(s);
+  s=s.replace(/\\\\(.+?)\\\\/g,"<strong>$1</strong>").replace(/\\(.+?)\\/g,"<em>$1</em>");
+  s=s.replace(new RegExp("\\(\\*\\(([^)]*)\\)&gt;"+U+"\\)&gt;"+U,"g"),function(_,a,i,l){return '<a href="'+l+'" target="_blank" rel="noopener"><img alt="'+tx(a)+'" src="'+i+'"></a>'});
+  s=s.replace(new RegExp("\\*\\(([^)]*)\\)&gt;"+U,"g"),function(_,a,i){return '<img alt="'+tx(a)+'" src="'+i+'">'});
+  return s.replace(new RegExp("\\(([^)]*)\\)&gt;"+U,"g"),'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+function cb(l,c){var lg=langOf(l);return"<pre><code"+(l?' class="language-'+esc(l)+'"':"")+">"+(lg?hlLines(lg,c).join("\n"):esc(c))+"</code></pre>"}
+var BLK=/^(>\w*\s*\{|@[1-6] |--\s*$|\+|\d+: |\s*\[.*\]\s*$)/;
+function of(src){var L=src.replace(/\r/g,"").split("\n"),o=[],i=0,m;
+  while(i<L.length){var l=L[i];
+    if(m=l.match(/^>(\w*)\s*\{(.*)\}\s*>\s*$/)){o.push(cb(m[1],m[2].trim()));i++;continue}
+    if(m=l.match(/^>(\w*)\s*\{\s*$/)){var b=[];i++;while(i<L.length&&!/^\}\s*>\s*$/.test(L[i]))b.push(L[i++]);i++;o.push(cb(m[1],b.join("\n")));continue}
+    if(m=l.match(/^@([1-6]) (.*)/)){o.push("<h"+m[1]+">"+inl(m[2])+"</h"+m[1]+">");i++;continue}
+    if(/^--\s*$/.test(l)){o.push("<hr>");i++;continue}
+    if(/^\+/.test(l)){var u=[];while(i<L.length&&/^\+/.test(L[i]))u.push("<li>"+inl(L[i++].slice(1).trim())+"</li>");o.push("<ul>"+u.join("")+"</ul>");continue}
+    if(/^\d+: /.test(l)){var n=[];while(i<L.length&&/^\d+: /.test(L[i]))n.push("<li>"+inl(L[i++].replace(/^\d+: /,""))+"</li>");o.push("<ol>"+n.join("")+"</ol>");continue}
+    if(/^\s*\[.*\]\s*$/.test(l)){var R=[];while(i<L.length&&/^\s*\[.*\]\s*$/.test(L[i]))R.push((L[i++].match(/\[([^\]]*)\]/g)||[]).map(function(c){return c.slice(1,-1).trim()}));
+      var si=R.findIndex(function(r){return r.every(function(c){return c=="-"})}),h="",bd="";
+      R.forEach(function(r,k){if(k==si)return;var hd=si>0&&k<si,t=r.map(function(c){return"<"+(hd?"th":"td")+">"+inl(c)+"</"+(hd?"th":"td")+">"}).join("");if(hd)h+="<tr>"+t+"</tr>";else bd+="<tr>"+t+"</tr>"});
+      o.push("<table>"+(h?"<thead>"+h+"</thead>":"")+"<tbody>"+bd+"</tbody></table>");continue}
+    if(!l.trim()){i++;continue}
+    var p=[];while(i<L.length&&L[i].trim()&&(!p.length||!BLK.test(L[i])))p.push(inl(L[i++]));o.push("<p>"+p.join("<br>")+"</p>")}
+  return o.join("")}
+/* ---- data ---- */
+function F(c,m,d){return{c:c,m:m,t:Date.now()-d*864e5}}
+/* ---- syntax highlighting ---- */
+var CK="auto bool break case catch char class const continue default delete do double else enum extern false final float for goto if import include inline int long namespace new null nullptr package private protected public return short signed sizeof static struct super switch template this throw throws true try typedef typeof union unsigned using var virtual void volatile while string fun val override abstract interface implements extends instanceof synchronized readonly where object impl";
+var DEF={
+ js:{k:"break case catch class const continue debugger default delete do else enum export extends false finally for from function if implements import in instanceof interface let new null of return static super switch this throw true try type typeof undefined var void while with yield async await as readonly public private protected declare namespace abstract keyof get set",lc:"//",bc:1,q:"\"'`"},
+ py:{k:"and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return self True try while with yield",lc:"#",tq:1,q:"\"'"},
+ rust:{k:"as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while",lc:"//",bc:1,q:"\"",ch:1},
+ sh:{k:"if then else elif fi for while until do done case esac function in return export local echo cd exit set unset source true false",lc:"#",q:"\"'",v:1},
+ go:{k:"break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var true false nil iota",lc:"//",bc:1,q:"\"`'"},
+ c:{k:CK,lc:"//",bc:1,q:"\"'"},
+ rb:{k:"def end class module if elsif else unless while until for do return yield begin rescue ensure require include nil true false self and or not then case when in",lc:"#",q:"\"'"},
+ sql:{k:"select from where insert into values update set delete create table drop alter add index join left right inner outer on group by order having limit offset as and or not null is in like distinct union primary key foreign references default true false case when then else end",lc:"--",bc:1,q:"'\"",ci:1},
+ conf:{k:"true false null yes no on off",lc:"#",q:"\"'"}
+};
+var LM={js:"js",mjs:"js",cjs:"js",jsx:"js",ts:"js",tsx:"js",javascript:"js",typescript:"js",json:"json",jsonc:"json",css:"css",scss:"css",less:"css",html:"html",htm:"html",xml:"html",svg:"html",vue:"html",py:"py",python:"py",rs:"rust",rust:"rust",sh:"sh",bash:"sh",zsh:"sh",shell:"sh",go:"go",java:"c",kt:"c",cs:"c",csharp:"c",c:"c",h:"c",cpp:"c",hpp:"c",cc:"c",rb:"rb",ruby:"rb",sql:"sql",yml:"conf",yaml:"conf",toml:"conf",ini:"conf",env:"conf",of:"of"};
+function langOf(n){n=String(n||"").toLowerCase();var e=n.indexOf(".")>=0?n.split(".").pop():n;return LM[e]||null}
+function esr(s){return s.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")}
+var RC={};
+function rx(l){if(RC[l])return RC[l];var d=DEF[l],p=[],g=[],ks={};
+  function add(r,c){p.push("("+r+")");g.push(c)}
+  if(d.v)add("\\$(?:\\{[^}\\n]*\\}|[A-Za-z_]\\w*|[0-9@#?*$!-])","t");
+  if(d.bc)add("\\/\\*[\\s\\S]*?(?:\\*\\/|$)","c");
+  add(esr(d.lc)+"[^\\n]*","c");
+  if(d.tq)add('"{3}[\\s\\S]*?(?:"{3}|$)|\'{3}[\\s\\S]*?(?:\'{3}|$)',"s");
+  if(d.ch)add("'(?:\\\\[^'\\n]*|[^'\\\\\\n])'","s");
+  d.q.split("").forEach(function(q){if(q=="'"&&d.ch)return;add(q+"(?:\\\\[\\s\\S]|[^"+q+"\\\\"+(q=="`"?"":"\\n")+"])*"+q+"?","s")});
+  add("\\b(?:0[xX][\\da-fA-F_]+|\\d[\\d_]*(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b","n");
+  add("[A-Za-z_$][\\w$]*","w");
+  d.k.split(" ").forEach(function(w){ks[d.ci?w.toLowerCase():w]=1});
+  return RC[l]={re:new RegExp(p.join("|"),"g"),g:g,kw:ks,ci:d.ci}}
+function run(re,s,fn){var o=[],i=0,m;re.lastIndex=0;
+  while(m=re.exec(s)){if(!m[0]){re.lastIndex++;continue}
+    if(m.index>i)o.push([null,s.slice(i,m.index)]);
+    var c=fn(m,s);if(Array.isArray(c))o.push.apply(o,c);else o.push([c,m[0]]);i=m.index+m[0].length}
+  if(i<s.length)o.push([null,s.slice(i)]);return o}
+function hlg(l,s){var x=rx(l);return run(x.re,s,function(m,s){var i=1;while(m[i]===undefined)i++;var c=x.g[i-1];if(c!="w")return c;
+  var w=x.ci?m[0].toLowerCase():m[0];if(x.kw[w])return"k";if(s.charAt(m.index+m[0].length)=="(")return"f";if(/^[A-Z]/.test(m[0])&&m[0].length>1)return"t";return null})}
+function hlj(s){return run(/("(?:\\.|[^"\\\n])*"?)(\s*:)?|\b(?:true|false|null)\b|-?\d+\.?\d*(?:[eE][+-]?\d+)?/g,s,function(m){var t=m[0];
+  if(m[1]!==undefined)return m[2]?[["a",m[1]],[null,m[2]]]:"s";return/^[a-z]/.test(t)?"k":"n"})}
+function hlc(s){return run(/\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|@[\w-]+|--[\w-]+|#[0-9a-fA-F]{3,8}\b|(?<![\w-])-?\d*\.?\d+(?:px|em|rem|%|vh|vw|s|ms|deg|fr)?|[.#][A-Za-z_][\w-]*|[\w-]+(?=\s*:)|[A-Za-z-]+(?=\()/g,s,function(m,s){
+  var t=m[0],n=s.charAt(m.index+t.length);if(t[0]=="/")return"c";if(t[0]=='"'||t[0]=="'")return"s";if(t[0]=="@")return"k";if(t.slice(0,2)=="--")return"a";
+  if(/^#[0-9a-fA-F]+$/.test(t)&&/^(3|4|6|8)$/.test(String(t.length-1)))return"n";if(/^-?(\d|\.\d)/.test(t))return"n";if(/^[.#]/.test(t))return"t";if(n=="(")return"f";return"a"})}
+function hlh(s){return run(/<!--[\s\S]*?(?:-->|$)|<![A-Za-z][^>]*>?|<\/?[A-Za-z][\w:-]*(?:"[^"]*"|'[^']*'|[^'">])*>?/g,s,function(m){var t=m[0];
+  if(t[1]=="!")return t[2]=="-"?"c":"k";
+  return run(/^<\/?[\w:-]+|"[^"]*"|'[^']*'|[\w:@.-]+(?==)/g,t,function(q){var x=q[0];
+    if(x[0]=="<"){var k=x[1]=="/"?2:1;return[[null,x.slice(0,k)],["t",x.slice(k)]]}
+    return x[0]=='"'||x[0]=="'"?"s":"a"})})}
+function hlo(s){return run(/^@[1-6](?= )|^>\w*[ \t]*\{|^\}[ \t]*>[ \t]*$|^--[ \t]*$|^(?:\+|\d+:)(?= |$)|\([^)\n]*\)>https?:\/\/[^\s)]*|\\\\[^\\\n]+\\\\|\\[^\\\n]+\\/gm,s,function(m){var t=m[0];
+  if(t[0]=="@")return"k";if(t[0]==">"||t[0]=="}")return"t";if(t.slice(0,2)=="--")return"c";if(t[0]=="+"||/^\d/.test(t))return"n";if(t[0]=="(")return"s";return"f"})}
+function hl(l,s){return l=="json"?hlj(s):l=="css"?hlc(s):l=="html"?hlh(s):l=="of"?hlo(s):hlg(l,s)}
+function hlLines(l,s){s=s.replace(/\r/g,"");var L=[""],t;
+  if(!l||s.length>3e5)t=[[null,s]];else{try{t=hl(l,s)}catch(e){t=[[null,s]]}}
+  t.forEach(function(x){x[1].split("\n").forEach(function(p,j){if(j)L.push("");if(p)L[L.length-1]+=x[0]?'<span class="tk-'+x[0]+'">'+esc(p)+"</span>":esc(p)})});return L}
+/* ---- upload / download ---- */
+var TT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(TT);TT=setTimeout(function(){t.classList.remove("on")},4000)}
+function fmtSize(n){n=n||0;return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
+function b64(u){var s="",k=32768;for(var i=0;i<u.length;i+=k)s+=String.fromCharCode.apply(null,u.subarray(i,i+k));return btoa(s)}
+function readFile(f){return new Promise(function(res){var rd=new FileReader();
+  rd.onerror=function(){res({skip:1})};
+  rd.onload=function(){var u=new Uint8Array(rd.result),n=Math.min(u.length,8000),bin=false;
+    for(var i=0;i<n;i++)if(u[i]===0){bin=true;break}
+    if(!bin){try{res({c:new TextDecoder("utf-8",{fatal:true}).decode(u),z:u.length});return}catch(e){}}
+    var mt=f.type||"application/octet-stream";res({c:"data:"+mt+";base64,"+b64(u),b:1,z:u.length,mt:mt})};
+  rd.readAsArrayBuffer(f)})}
+function cleanPath(p){var a=[];String(p).split("/").forEach(function(x){if(x&&x!="."&&x!="..")a.push(x)});return a.join("/")}
+function ingest(items){var r=cr();if(!r){toast("Open a repository first, then upload.");return}if(!items.length)return;
+  var pre=V.path?V.path+"/":"",lim=3*1048576;
+  Promise.all(items.map(function(it){var p=cleanPath(pre+it.p),nm=p.split("/").pop();
+    if(!p||nm==".DS_Store")return{skip:1};
+    if(it.f.size>lim)return{skip:1,big:1};
+    return readFile(it.f).then(function(d){d.p=p;return d})})).then(function(res){
+    var added=[],skipped=0,big=0,back={};
+    res.forEach(function(d){if(d.skip){skipped++;if(d.big)big++;return}
+      var sg=d.p.split("/"),bad=false,acc="";
+      for(var i=0;i<sg.length-1;i++){acc+=(i?"/":"")+sg[i];if(r.f[acc])bad=true}
+      if(Object.keys(r.f).some(function(k){return k.indexOf(d.p+"/")===0}))bad=true;
+      if(bad){skipped++;return}
+      back[d.p]=r.f[d.p];
+      var o={c:d.c,m:"Upload "+d.p.split("/").pop(),t:Date.now(),z:d.z};if(d.b){o.b=1;o.mt=d.mt}
+      r.f[d.p]=o;added.push(d.p)});
+    if(!added.length){toast(big?"Files over 3 MB were skipped.":"Nothing was uploaded.");return}
+    if(!save()){added.forEach(function(p){if(back[p])r.f[p]=back[p];else delete r.f[p]});draw();return}
+    V.file=null;V.edit=null;V.conf=null;draw();
+    toast("Uploaded "+added.length+(added.length==1?" file":" files")+(skipped?" ("+skipped+" skipped"+(big?", "+big+" over 3 MB":"")+")":""))})}
+function fromList(fl){return Array.prototype.map.call(fl,function(f){return{p:f.webkitRelativePath||f.name,f:f}})}
+function walk(en,pre,out){return new Promise(function(res){
+  if(en.isFile){en.file(function(f){out.push({p:pre+en.name,f:f});res()},function(){res()})}
+  else if(en.isDirectory){var rd=en.createReader(),all=[];(function more(){rd.readEntries(function(es){
+    if(!es.length){Promise.all(all.map(function(x){return walk(x,pre+en.name+"/",out)})).then(function(){res()});return}
+    all=all.concat(Array.prototype.slice.call(es));more()},function(){res()})})()}
+  else res()})}
+function bytesOf(x){if(x.b){var s=atob(x.c.slice(x.c.indexOf(",")+1)),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}return new TextEncoder().encode(x.c)}
+function dlBlob(name,blob){var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500)}
+var CT=null;
+function crc(u){if(!CT){CT=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}}
+  var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(list){var enc=new TextEncoder(),parts=[],cd=[],off=0;
+  list.forEach(function(f){var nm=enc.encode(f.n),cr=crc(f.d),dt=new Date(f.t),
+    tm=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1),dd=((Math.max(dt.getFullYear(),1980)-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate(),
+    h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dd,true);h.setUint32(14,cr,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.d);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dd,true);c.setUint32(16,cr,true);c.setUint32(20,f.d.length,true);c.setUint32(24,f.d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+f.d.length});
+  var cs=0;cd.forEach(function(x){cs+=x.length});
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:"application/zip"})}
+function zipRepo(r){var ks=Object.keys(r.f).sort();if(!ks.length)return toast("This repository has no files to download.");
+  dlBlob(r.id+".zip",zip(ks.map(function(k){return{n:r.id+"/"+k,d:bytesOf(r.f[k]),t:r.f[k].t}})))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("Browser storage is full or unavailable, so changes were not saved.");return false}}
+var PH={orbit:4213,"lumen-ui":12840,pebble:960};
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S&&S.repos){var n=S.repos.length;
+  S.repos=S.repos.filter(function(x){return!(PH[x.id]!==undefined&&Math.abs(x.s-PH[x.id])<=1)});if(S.repos.length!=n)save();return}}}catch(e){}S={repos:[]}}
+/* ---- helpers ---- */
+var ic={star:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>',
+fork:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>',
+dir:'<svg width="16" height="16" viewBox="0 0 16 16" class="fold"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>',
+file:'<svg width="16" height="16" viewBox="0 0 16 16" class="file"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></svg>',
+book:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"/></svg>'};
+
+function ago(t){var s=(Date.now()-t)/1e3;return s<60?"just now":s<3600?Math.floor(s/60)+" minutes ago":s<86400?Math.floor(s/3600)+" hours ago":s<2592e3?Math.floor(s/86400)+" days ago":Math.floor(s/2592e3)+" months ago"}
+function fmt(n){return n>=1e3?(n/1e3).toFixed(1).replace(".0","")+"k":n}
+function cr(){var h=location.hash.slice(1);return S.repos.filter(function(x){return"r-"+x.id==h})[0]}
+function ls(r,p){var pre=p?p+"/":"",d={},f=[];Object.keys(r.f).forEach(function(k){if(k.indexOf(pre))return;var x=k.slice(pre.length),j=x.indexOf("/");if(j<0)f.push(x);else d[x.slice(0,j)]=1});return{d:Object.keys(d).sort(),f:f.sort()}}
+function last(r,pre){var b=null;Object.keys(r.f).forEach(function(k){if(!pre||k.indexOf(pre+"/")===0||k===pre){if(!b||r.f[k].t>b.t)b=r.f[k]}});return b}
+var LX={of:["OpenFormat","#f78166"],js:["JavaScript","#f1e05a"],mjs:["JavaScript","#f1e05a"],cjs:["JavaScript","#f1e05a"],jsx:["JavaScript","#f1e05a"],ts:["TypeScript","#3178c6"],tsx:["TypeScript","#3178c6"],css:["CSS","#a371f7"],scss:["SCSS","#c6538c"],html:["HTML","#e34c26"],htm:["HTML","#e34c26"],rs:["Rust","#dea584"],py:["Python","#3572a5"],json:["JSON","#8b949e"],sh:["Shell","#89e051"],bash:["Shell","#89e051"],go:["Go","#00add8"],java:["Java","#b07219"],kt:["Kotlin","#a97bff"],c:["C","#555555"],h:["C","#555555"],cpp:["C++","#f34b7d"],hpp:["C++","#f34b7d"],cs:["C#","#178600"],rb:["Ruby","#701516"],php:["PHP","#4f5d95"],sql:["SQL","#e38c00"],md:["Markdown","#083fa1"],yml:["YAML","#cb171e"],yaml:["YAML","#cb171e"],toml:["TOML","#9c4221"],svg:["SVG","#ff9900"],vue:["Vue","#41b883"]};
+function langs(r){var m={},t=0;Object.keys(r.f).forEach(function(k){var x=r.f[k];if(x.b)return;var e=k.split(".").pop().toLowerCase(),l=LX[e]||["Other","#6e7681"],n=x.c.length||1;m[l[0]]=m[l[0]]||[l[0],0,l[1]];m[l[0]][1]+=n;t+=n});
+  if(!t)return[];return Object.keys(m).map(function(k){return[k,Math.round(m[k][1]/t*100)||1,m[k][2]]}).sort(function(a,b){return b[1]-a[1]})}
+function crumbs(r){var a=['<a href="#r-'+r.id+'" data-go=""><b>'+esc(r.name)+"</b></a>"],acc="";V.path.split("/").filter(Boolean).forEach(function(s){acc+=(acc?"/":"")+s;a.push('<a href="#r-'+r.id+'" data-go="'+esc(acc)+'">'+esc(s)+"</a>")});
+  if(V.file)a.push("<b>"+esc(V.file.split("/").pop())+"</b>");return'<span class="crumb">'+a.join(" / ")+"</span>"}
+/* ---- views ---- */
+function home(){var ac={},now=Date.now(),cg="";
+  S.repos.forEach(function(r){Object.keys(r.f).forEach(function(k){var d=Math.floor((now-r.f[k].t)/864e5);ac[d]=(ac[d]||0)+1})});
+  for(var i=0;i<371;i++){var n=ac[370-i]||0,lv=n>=6?4:n>=4?3:n>=2?2:n>=1?1:0;cg+="<b"+(lv?' class="l'+lv+'"':"")+' title="'+n+(n==1?" contribution":" contributions")+'"></b>'}
+  var cards=S.repos.map(function(r){var lg=langs(r)[0]||["No files",0,"#6e7681"];return'<a class="card" href="#r-'+r.id+'"><h3>'+ic.book+'<span style="color:var(--link)">'+esc(r.name)+'</span><span class="badge">Public</span></h3><p>'+esc(r.desc||"No description")+'</p><div class="meta"><span><span class="dot" style="background:'+lg[2]+'"></span>'+lg[0]+"</span><span>"+ic.star+" "+fmt(r.s)+"</span><span>"+ic.fork+" "+r.k+"</span></div></a>"}).join("");
+  return'<section class="hero"><h1>Build software, <span>together in the open.</span></h1><p>Host code, upload and download files, browse folders and write docs in README.of. Everything you create is saved in your browser.</p><a class="btn pri" href="#new">+ New repository</a></section><h2 class="sec">Repositories</h2>'+
+  (S.repos.length?'<div class="grid">'+cards+"</div>":'<div class="box"><div class="empty"><p>No repositories yet.</p><a class="btn pri" href="#new">+ Create your first repository</a></div></div>')+
+  '<h2 class="sec">Contributions in the last year</h2><div class="contrib"><div class="cg">'+cg+"</div></div>"}
+function newForm(){return'<div class="form"><h1>Create a new repository</h1><p class="mut">A repository holds your files and folders, including a README.of.</p><label>Repository name</label><input id="nn" placeholder="my-project" autocomplete="off"><label>Description <span class="mut">(optional)</span></label><input id="nd" autocomplete="off"><label class="chk"><input type="checkbox" id="ni" checked> Add a README.of file</label><div id="err" class="err"></div><button class="btn pri" data-a="create">Create repository</button> <a class="btn" href="#home">Cancel</a></div>'}
+function row(i,n,at,msg,t){return'<div class="row"><span class="nm">'+i+"<a href=\"#\" "+at+">"+esc(n)+'</a></span><span class="msg">'+esc(msg)+'</span><span class="when">'+(t?ago(t):"")+"</span></div>"}
+function tree(r){var e=ls(r,V.path),pre=V.path?V.path+"/":"",rows="",lc=last(r,V.path);
+  if(V.path)rows+=row(ic.dir,"..",'data-go="'+esc(V.path.split("/").slice(0,-1).join("/"))+'"',"","");
+  e.d.forEach(function(d){var x=last(r,pre+d);rows+=row(ic.dir,d,'data-go="'+esc(pre+d)+'"',x.m,x.t)});
+  e.f.forEach(function(f){var x=r.f[pre+f];rows+=row(ic.file,f,'data-open="'+esc(pre+f)+'"',x.m,x.t)});
+  var rd=r.f[pre+"README.of"];
+  return'<div class="box"><div class="bar">'+crumbs(r)+'<span class="sp"></span><button class="btn" data-a="zip">Download ZIP</button><button class="btn" data-a="uploadDir">Upload folder</button><button class="btn" data-a="upload">Upload files</button><button class="btn pri" data-a="new">+ Add file</button></div>'+(lc?'<div class="bar"><span class="avatar" style="width:22px;height:22px"></span><b>you</b><span class="mut">'+esc(lc.m)+'</span><span class="sp"></span><span class="mut">'+ago(lc.t)+"</span></div>":"")+
+  (rows||'<div class="empty">This folder is empty. Add a file, or drag and drop files here to upload.</div>')+"</div>"+(rd&&!rd.b?'<div class="box readme"><div class="bar">'+ic.book+"<b>README.of</b></div><article class=\"of\">"+of(rd.c)+"</article></div>":"")}
+function raw(c,nm){var L=hlLines(langOf(nm),c);if(L.length>1&&L[L.length-1]==="")L.pop();return'<pre class="raw mono">'+L.map(function(t,i){return"<div><i>"+(i+1)+"</i>"+t+"</div>"}).join("")+"</pre>"}
+function fileView(r){var x=r.f[V.file],o=/\.of$/i.test(V.file)&&!x.b,cf=V.conf==V.file,bin=!!x.b,sz=fmtSize(x.z||x.c.length),body,info,
+  im=bin&&/^data:image\/(png|jpe?g|gif|webp|bmp|avif|x-icon|vnd\.microsoft\.icon)[;,]/.test(x.c);
+  if(bin){info=sz+" · binary";body=im?'<div class="imgv"><img alt="'+esc(V.file.split("/").pop())+'" src="'+x.c+'"></div>':'<div class="empty">Binary file ('+sz+') cannot be displayed. Use Download to save it.</div>'}
+  else{var n=x.c.split("\n").length-(/\n$/.test(x.c)?1:0);info=n+" lines · "+sz;body=o&&V.mode=="preview"?'<article class="of">'+of(x.c)+"</article>":raw(x.c,V.file)}
+  return'<div class="box"><div class="bar">'+ic.file+crumbs(r)+'<span class="sp"></span>'+(o?'<div class="seg"><button class="'+(V.mode=="preview"?"on":"")+'" data-a="mode" data-m="preview">Preview</button><button class="'+(V.mode=="raw"?"on":"")+'" data-a="mode" data-m="raw">Code</button></div>':"")+
+  '<button class="btn" data-a="dl">Download</button>'+(bin?"":'<button class="btn" data-a="edit">Edit</button>')+'<button class="btn dng" data-a="del">'+(cf?"Confirm delete":"Delete")+'</button></div><div class="bar"><span class="mut">'+esc(x.m)+" · "+ago(x.t)+" · "+info+"</span></div>"+body+"</div>"}
+function editor(r){var e=V.edit;return'<div class="box"><div class="bar"><b>'+(e.old?"Edit file":"Add file")+'</b><span class="mut">Use / in the name to create folders, e.g. docs/guide.of</span></div><div class="ed"><label>File name</label><input id="fn" class="mono" value="'+esc(e.path)+'" placeholder="README.of" autocomplete="off"><label>Contents</label><textarea id="ft" class="mono" spellcheck="false">'+esc(e.c)+'</textarea><label>Commit message</label><input id="cm" placeholder="Describe your change" autocomplete="off"><div id="err" class="err"></div><button class="btn pri" data-a="commit">Commit changes</button> <button class="btn" data-a="cancel">Cancel</button></div></div>'}
+function repoView(r){var lg=langs(r),n=Object.keys(r.f).length,body=V.edit?editor(r):V.file&&r.f[V.file]?fileView(r):tree(r),id="#r-"+r.id;
+  return'<div class="repohead"><div class="in"><div class="title">'+ic.book+'<span class="mut">you</span><span class="mut">/</span><strong><a href="'+id+'" data-go="">'+esc(r.name)+'</a></strong><span class="badge">Public</span><span class="sp"></span><button class="btn">Watch <span class="n">1</span></button><button class="btn" data-a="fork">'+ic.fork+' Fork <span class="n">'+r.k+'</span></button><button class="btn" data-a="star">'+ic.star+(r.star?" Starred":" Star")+' <span class="n">'+fmt(r.s)+'</span></button></div><div class="tabs"><a class="on" href="'+id+'" data-go="">Code</a><a href="'+id+'">Issues</a><a href="'+id+'">Pull requests</a><a href="'+id+'">Actions</a><a href="'+id+'">Insights</a></div></div></div>'+
+  '<div class="layout"><div>'+body+'</div><aside><section><h4>About</h4><p>'+esc(r.desc||"No description provided.")+'</p><div class="topics">'+(r.tp||[]).map(function(t){return"<span>"+esc(t)+"</span>"}).join("")+'</div><div class="li" style="margin-top:12px">'+ic.book+" README.of</div><div class=\"li\">"+ic.star+" "+fmt(r.s)+" stars</div><div class=\"li\">"+ic.fork+" "+r.k+" forks</div><div class=\"li\">"+ic.file+" "+n+" files</div></section>"+
+  '<section><h4>Languages</h4><div class="lang">'+lg.map(function(l){return'<span style="width:'+l[1]+"%;background:"+l[2]+'"></span>'}).join("")+"</div>"+lg.map(function(l){return'<span style="margin-right:12px;font-size:12px"><span class="dot" style="background:'+l[2]+'"></span><b>'+l[0]+"</b> <span class=mut>"+l[1]+"%</span></span>"}).join("")+'</section><section><button class="btn dng" data-a="delrepo">'+(V.conf=="repo"?"Click again to delete":"Delete repository")+"</button></section></aside></div>"}
+function draw(){var h=location.hash.slice(1),r=cr();$("#app").innerHTML=h=="new"?newForm():r?repoView(r):home()}
+function route(){V={path:"",file:null,edit:null,conf:null,mode:"preview"};draw();scrollTo(0,0)}
+function err(m){var e=$("#err");if(e)e.textContent=m}
+function mk(base){var id=base,n=2;while(S.repos.some(function(x){return x.id==id}))id=base+"-"+n++;return id}
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");if(g){e.preventDefault();V.path=g.dataset.go;V.file=null;V.edit=null;V.conf=null;return draw()}
+  var o=e.target.closest("[data-open]");if(o){e.preventDefault();V.file=o.dataset.open;V.mode="preview";V.conf=null;return draw()}
+  var a=e.target.closest("[data-a]");if(!a)return;var k=a.dataset.a,r=cr();
+  if(k=="create"){var nm=$("#nn").value.trim(),id=nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+    if(!id)return err("Please enter a repository name using letters or numbers.");
+    if(S.repos.some(function(x){return x.id==id}))return err("A repository with that name already exists.");
+    var d=$("#nd").value.trim(),n={id:id,name:nm,desc:d,s:0,k:0,f:{}};
+    if($("#ni").checked)n.f["README.of"]=F("@1 "+nm+"\n"+(d||"A new OpenHub repository.")+"\n@2 Getting started\nEdit this file to describe your project. OpenFormat supports \\\\bold\\\\, \\italic\\ and (links)>https://example.com.\n+ Add files and folders\n+ Commit your changes","Initial commit",0);
+    S.repos.unshift(n);save();location.hash="r-"+id;return}
+  if(!r)return;
+  if(k=="upload"){$("#up").click();return}
+  if(k=="uploadDir"){$("#upd").click();return}
+  if(k=="dl"){var dx=r.f[V.file];if(dx)dlBlob(V.file.split("/").pop(),new Blob([bytesOf(dx)],{type:dx.mt||"text/plain;charset=utf-8"}));return}
+  if(k=="zip"){zipRepo(r);return}
+  if(k=="mode"){V.mode=a.dataset.m}
+  else if(k=="new"){V.edit={old:null,path:V.path?V.path+"/":"",c:""};V.file=null}
+  else if(k=="edit"){if(r.f[V.file].b)return;V.edit={old:V.file,path:V.file,c:r.f[V.file].c}}
+  else if(k=="cancel"){V.edit=null}
+  else if(k=="commit"){var p=$("#fn").value.trim().replace(/\/+/g,"/").replace(/^\/|\/$/g,""),old=V.edit.old;
+    if(!p||/(^|\/)\.\.?(\/|$)/.test(p))return err("Enter a valid file name.");
+    if(Object.keys(r.f).some(function(x){return x.indexOf(p+"/")===0}))return err("A folder with that name already exists.");
+    if(r.f[p]&&p!=old)return err("A file with that name already exists.");
+    var b=p.split("/").pop(),m=$("#cm").value.trim()||(old?(old==p?"Update ":"Rename to ")+b:"Create "+b);
+    if(old&&old!=p)delete r.f[old];var cv=$("#ft").value;r.f[p]={c:cv,m:m,t:Date.now(),z:new TextEncoder().encode(cv).length};V.edit=null;V.file=p;V.path=p.split("/").slice(0,-1).join("/");save()}
+  else if(k=="del"){if(V.conf!=V.file){V.conf=V.file}else{delete r.f[V.file];V.file=null;V.conf=null;save();while(V.path&&!Object.keys(r.f).some(function(x){return x.indexOf(V.path+"/")===0}))V.path=V.path.split("/").slice(0,-1).join("/")}}
+  else if(k=="star"){r.star=!r.star;r.s+=r.star?1:-1;save()}
+  else if(k=="fork"){var c=JSON.parse(JSON.stringify(r));c.id=mk(r.id+"-fork");c.name=r.name+"-fork";c.s=0;c.k=0;c.star=false;r.k++;S.repos.unshift(c);save();location.hash="r-"+c.id;return}
+  else if(k=="delrepo"){if(V.conf!="repo"){V.conf="repo"}else{S.repos=S.repos.filter(function(x){return x!=r});save();location.hash="home";return}}
+  draw()});
+$("#theme").onclick=function(){var d=document.documentElement,c=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=c=="dark"?"light":"dark"};
+document.addEventListener("change",function(e){var t=e.target;if(t.id=="up"||t.id=="upd"){var it=fromList(t.files);t.value="";ingest(it)}});
+var dc=0;function hasF(e){return e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],"Files")>=0}
+document.addEventListener("dragenter",function(e){if(!hasF(e))return;e.preventDefault();dc++;if(cr())document.body.classList.add("dragging")});
+document.addEventListener("dragover",function(e){if(hasF(e))e.preventDefault()});
+document.addEventListener("dragleave",function(e){if(!hasF(e))return;dc=Math.max(0,dc-1);if(!dc)document.body.classList.remove("dragging")});
+document.addEventListener("drop",function(e){if(!hasF(e))return;e.preventDefault();dc=0;document.body.classList.remove("dragging");
+  var dt=e.dataTransfer,ens=[];if(dt.items)Array.prototype.forEach.call(dt.items,function(i){var en=i.webkitGetAsEntry&&i.webkitGetAsEntry();if(en)ens.push(en)});
+  if(!ens.length){ingest(fromList(dt.files));return}
+  var out=[];Promise.all(ens.map(function(en){return walk(en,"",out)})).then(function(){ingest(out)})});
+window.addEventListener("hashchange",route);load();route();
+</script>
+</body>
+</html>
